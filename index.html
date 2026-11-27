@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FC Store Uz</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+    <!-- 1-BO'LIM: AKKAUNTLAR -->
+    <div id="section-accounts" class="section active">
+        <div class="header glass">
+            <div class="logo">⚽ FC STORE</div>
+            <div class="lang-switch glass" id="lang-switch-top">
+                <button class="lang-btn active" onclick="changeLang('uz')">UZ</button>
+                <button class="lang-btn" onclick="changeLang('ru')">RU</button>
+                <button class="lang-btn" onclick="changeLang('en')">EN</button>
+            </div>
+        </div>
+        
+        <div class="hero-section">
+            <h1 class="glow-text" data-i18n="hero_title">Premium Akkauntlar</h1>
+            <p data-i18n="hero_sub">O'zingizga mosini tanlang</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="🔍 Akkaunt qidirish..." class="search-input glass-input" data-i18n-placeholder="search_placeholder">
+        </div>
+
+        <div class="catalog" id="catalog"></div>
+    </div>
+
+    <!-- 2-BO'LIM: TO'LOV -->
+    <div id="section-payment" class="section">
+        <div class="header glass">
+            <div class="logo" data-i18n="nav_payment">💳 Balans</div>
+        </div>
+        
+        <div class="balance-card glass">
+            <p data-i18n="your_balance">Sizning balansingiz:</p>
+            <h1 id="user-balance">0 so'm</h1>
+        </div>
+
+        <div class="payment-methods">
+            <h3 data-i18n="topup_title">Balansni to'ldirish</h3>
+            
+            <!-- Karta raqami -->
+            <div class="card-box glass">
+                <div class="card-info">
+                    <span class="card-name">Humo / Uzcard</span>
+                    <span class="card-number" id="admin-card">4916 9903 6527 5491</span>
+                </div>
+                <button class="copy-card-btn" onclick="copyCard()">Nusxalash</button>
+            </div>
+
+            <!-- To'lov summasi -->
+            <input type="number" id="topup-amount" placeholder="To'lov summasini kiriting (so'mda)" class="form-input glass-input">
+            
+            <!-- Chek yuklash -->
+            <div class="receipt-upload" onclick="document.getElementById('receipt-input').click()">
+                <input type="file" id="receipt-input" accept="image/*" hidden onchange="previewReceipt(event)">
+                <div id="receipt-placeholder">
+                    <span class="plus-icon">+</span>
+                    <p data-i18n="upload_receipt">To'lov chekini yuklash</p>
+                </div>
+                <img id="receipt-preview" src="" style="display:none;">
+            </div>
+
+            <button class="glow-btn" onclick="submitTopup()" data-i18n="btn_topup">To'lovni yuborish</button>
+        </div>
+    </div>
+
+        <!-- 3-BO'LIM: E'LON (Akkaunt qo'shish) -->
+    <div id="section-ad" class="section">
+        <div class="header glass"><div class="logo" data-i18n="nav_ad">📢 Akkaunt qo'shish</div></div>
+        <div class="form-container">
+            <h3 data-i18n="ad_title">Yangi akkaunt qo'shish</h3>
+            
+            <!-- Rasm yuklash -->
+            <div class="image-upload-box" id="image-preview-box">
+                <input type="file" id="image-input" accept="image/*" hidden onchange="previewImage(event)">
+                <div id="upload-placeholder" onclick="document.getElementById('image-input').click()">
+                    <span class="plus-icon">+</span>
+                    <p data-i18n="upload_text">Rasm yuklash</p>
+                </div>
+                <img id="preview-img" src="" alt="Preview" style="display: none;">
+            </div>
+
+            <!-- ID lar qo'shildi -->
+            <input type="text" id="input-title" placeholder="Akkaunt nomi (masalan: FC 24 PS5)" class="form-input glass-input" data-i18n-placeholder="ad_name">
+            <input type="number" id="input-price" placeholder="Narxi (so'mda)" class="form-input glass-input" data-i18n-placeholder="ad_price">
+            <textarea id="input-desc" placeholder="Tavsif (Divizion, o'yinchilar...)" class="form-input glass-input" rows="3" data-i18n-placeholder="ad_desc"></textarea>
+            
+            <!-- Tugma nomi o'zgardi -->
+            <button class="submit-btn glow-btn" onclick="addNewAccount()" data-i18n="btn_submit">Akkauntni qo'shish</button>
+        </div>
+    </div>
+
+    <!-- 4-BO'LIM: PROFIL -->
+    <div id="section-profile" class="section">
+        <div class="profile-container">
+            <div class="user-header-card">
+                <div class="user-avatar" id="profile-avatar">Y</div>
+                <div class="user-info">
+                    <h2 id="profile-name">Yusuf</h2>
+                    <p>ID: <span id="my-unique-id">...</span></p>
+                </div>
+                <button class="copy-btn" onclick="copyId()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+            </div>
+
+            <div class="section-label" data-i18n="lang_title">TIL</div>
+            <div class="lang-tabs">
+                <button class="lang-tab active" onclick="changeLang('uz')">O'zbekcha</button>
+                <button class="lang-tab" onclick="changeLang('ru')">Русский</button>
+                <button class="lang-tab" onclick="changeLang('en')">English</button>
+            </div>
+
+            <div class="section-label" data-i18n="menu_services">XIZMATLAR</div>
+            <div class="services-list">
+                <div class="service-item">
+                    <div class="service-icon">🏷️</div>
+                    <div class="service-text" data-i18n="srv_discount">Chegirma kodlar</div>
+                    <div class="service-arrow">></div>
+                </div>
+
+                                <!-- QO'LLAB-QUVVATLASH -->
+                <div class="service-item" id="btn-support">
+                    <div class="service-icon">🎧</div>
+                    <div class="service-text" data-i18n="srv_support">Qo'llab-quvvatlash</div>
+                    <div class="service-arrow">></div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-icon" id="theme-icon">🌙</div>
+                    <div class="service-text" data-i18n="srv_theme">Yorqin rejim</div>
+                    <div class="toggle-switch" id="theme-toggle" onclick="toggleTheme()">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+
+                <!-- YANGILIKLAR KANALI -->
+                <div class="service-item" id="btn-news">
+                    <div class="service-icon">📢</div>
+                    <div class="service-text" data-i18n="srv_news">Yangiliklar kanali</div>
+                    <div class="service-arrow">></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YANGI PASTKI MENYU -->
+    <div class="bottom-tab-bar">
+        <div class="tab-item active" onclick="switchTab('accounts', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="text" data-i18n="nav_shop">Bosh sahifa</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('payment', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            <span class="text" data-i18n="nav_payment">Balans</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('ad', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="text" data-i18n="nav_ad">Tarix</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('profile', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="text" data-i18n="nav_profile">Profil</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
