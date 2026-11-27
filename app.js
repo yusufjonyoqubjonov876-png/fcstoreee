@@ -237,7 +237,7 @@ function copyCard() {
 }
 
 // Bot serveringiz HTTPS manzili (pastda qanday olishni yozdim)
-const API_URL = "https://toys-substances-capability-drawn.trycloudflare.com";
+const API_URL = "https://loud-broke-weblogs-done.trycloudflare.com";
 
 let receiptFile = null;
 
